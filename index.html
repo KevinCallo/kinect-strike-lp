@@ -427,52 +427,64 @@
       </div>
     </section>
 
-    <!-- 6. ENCUESTA GUESS-18 (Sobre papel Washi claro: integración perfecta con Google Form) -->
+    <!-- 6. ENCUESTA GUESS-18 (Tarjeta compacta + Modal bajo demanda, sin iframe gigante en la página) -->
     <section id="encuesta" class="section section-washi">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Evaluación académica · GUESS-18</p>
           <h2>¿Ya jugaste? Cuéntanos qué te pareció</h2>
           <p class="section-sub">
-            Tu respuesta nos ayuda a evaluar la experiencia de usuario con la escala validada
-            <strong>GUESS-18</strong> (18 preguntas en escala de 1 a 7, toma ~3 minutos).
+            Tu opinión nos ayuda a evaluar científicamente la experiencia de usuario con la escala validada
+            <strong>GUESS-18</strong>. Es completamente anónima y toma menos de 3 minutos.
           </p>
         </div>
 
-        <div class="guess-dims" aria-label="Dimensiones evaluadas por GUESS-18">
-          <span class="dim-pill">Usabilidad / Jugabilidad</span>
-          <span class="dim-pill">Narrativa</span>
-          <span class="dim-pill">Inmersión</span>
-          <span class="dim-pill">Disfrute</span>
-          <span class="dim-pill">Libertad creativa</span>
-          <span class="dim-pill">Estética de audio</span>
-          <span class="dim-pill">Gratificación personal</span>
-          <span class="dim-pill">Conectividad social</span>
-          <span class="dim-pill">Estética visual</span>
-        </div>
+        <div class="survey-card">
+          <div class="survey-main">
+            <div class="survey-badges">
+              <span class="survey-badge">18 ítems · Escala 1–7</span>
+              <span class="survey-badge">Anónima</span>
+              <span class="survey-badge">~3 minutos</span>
+            </div>
 
-        <div class="survey-actions">
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform"
-            class="btn btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Abrir encuesta en una pestaña nueva ↗
-          </a>
-        </div>
+            <h3>Encuesta de Experiencia de Juego (GUESS-18)</h3>
+            <p class="survey-desc">
+              Después de probar el combate, el Modo Historia o alguno de los minijuegos, califica qué tal se sintió la experiencia.
+              Puedes completarla aquí mismo en una ventana emergente o abrirla directo en Google Forms.
+            </p>
 
-        <div class="form-wrapper">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform?embedded=true"
-            title="Kinect Strike 2D — Encuesta de experiencia de juego (GUESS-18)"
-            loading="lazy"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
-          >
-            Cargando encuesta GUESS-18…
-          </iframe>
+            <div class="survey-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="openSurveyModal">
+                Responder encuesta aquí
+              </button>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform"
+                class="btn btn-washi-ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir en Google Forms ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="survey-dims-box">
+            <h4>Qué mide la escala GUESS-18</h4>
+            <div class="guess-dims" aria-label="Dimensiones evaluadas por GUESS-18">
+              <span class="dim-pill">Usabilidad / Jugabilidad</span>
+              <span class="dim-pill">Narrativa</span>
+              <span class="dim-pill">Inmersión</span>
+              <span class="dim-pill">Disfrute</span>
+              <span class="dim-pill">Libertad creativa</span>
+              <span class="dim-pill">Estética de audio</span>
+              <span class="dim-pill">Gratificación personal</span>
+              <span class="dim-pill">Conectividad social</span>
+              <span class="dim-pill">Estética visual</span>
+            </div>
+            <p class="survey-scale-note">
+              Cada dimensión se evalúa mediante 2 afirmaciones en escala Likert del <strong>1</strong> (Totalmente en desacuerdo) al <strong>7</strong> (Totalmente de acuerdo).
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -497,6 +509,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal bajo demanda para la Encuesta GUESS-18 -->
+  <div class="survey-modal" id="surveyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Encuesta GUESS-18">
+    <div class="survey-modal-dialog">
+      <div class="survey-modal-head">
+        <div>
+          <strong>Encuesta de Experiencia · GUESS-18</strong>
+          <span>KINECT STRIKE 2D</span>
+        </div>
+        <div class="survey-modal-head-actions">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform"
+            class="modal-ext-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pestaña nueva ↗
+          </a>
+          <button class="modal-close-btn" id="closeSurveyModal" type="button" aria-label="Cerrar encuesta">✕</button>
+        </div>
+      </div>
+      <div class="survey-modal-body">
+        <iframe
+          id="surveyIframe"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform?embedded=true"
+          title="Kinect Strike 2D — Encuesta de experiencia de juego (GUESS-18)"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+        >
+          Cargando encuesta GUESS-18…
+        </iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox para capturas -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de captura">

@@ -119,6 +119,41 @@ if (lightbox) {
     if (e.target === lightbox) closeLightbox();
   });
 }
+
+// Modal bajo demanda para Encuesta GUESS-18 (lazy load del iframe al abrir)
+const openSurveyBtn = document.getElementById("openSurveyModal");
+const surveyModal = document.getElementById("surveyModal");
+const closeSurveyBtn = document.getElementById("closeSurveyModal");
+const surveyIframe = document.getElementById("surveyIframe");
+
+function openSurveyModal() {
+  if (!surveyModal) return;
+  if (surveyIframe && !surveyIframe.getAttribute("src") && surveyIframe.dataset.src) {
+    surveyIframe.setAttribute("src", surveyIframe.dataset.src);
+  }
+  surveyModal.classList.add("is-open");
+  surveyModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSurveyModal() {
+  if (!surveyModal) return;
+  surveyModal.classList.remove("is-open");
+  surveyModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (openSurveyBtn) openSurveyBtn.addEventListener("click", openSurveyModal);
+if (closeSurveyBtn) closeSurveyBtn.addEventListener("click", closeSurveyModal);
+if (surveyModal) {
+  surveyModal.addEventListener("click", (e) => {
+    if (e.target === surveyModal) closeSurveyModal();
+  });
+}
+
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLightbox();
+  if (e.key === "Escape") {
+    closeLightbox();
+    closeSurveyModal();
+  }
 });

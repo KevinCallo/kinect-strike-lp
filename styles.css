@@ -881,39 +881,201 @@ kbd {
   border-top: 1px solid rgba(251, 191, 36, 0.2);
 }
 
-/* GUESS-18 Survey sobre Washi claro */
-.guess-dims {
+/* GUESS-18 Survey compact card + modal */
+.survey-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--washi-card);
+  border: 1px solid var(--washi-border);
+  box-shadow: 0 18px 46px rgba(60, 34, 18, 0.09);
+}
+
+.survey-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.survey-badge {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(200, 30, 30, 0.09);
+  border: 1px solid rgba(200, 30, 30, 0.25);
+  color: var(--vermilion);
+}
+
+.survey-main h3 {
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.survey-desc {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
   margin-bottom: 1.5rem;
 }
 
+.survey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn-washi-ghost {
+  background: #f5ede0;
+  border-color: #d4c0a3;
+  color: var(--ink);
+}
+
+.btn-washi-ghost:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  background: #fffdf9;
+}
+
+.survey-dims-box {
+  padding: 1.4rem 1.5rem;
+  border-radius: 14px;
+  background: #f4ecde;
+  border: 1px solid var(--washi-border);
+}
+
+.survey-dims-box h4 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 0.9rem;
+}
+
+.guess-dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .dim-pill {
-  padding: 0.4rem 0.85rem;
+  padding: 0.36rem 0.78rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   background: var(--washi-card);
   border: 1px solid var(--washi-border);
   color: var(--ink);
 }
 
-.survey-actions {
-  margin-bottom: 1.25rem;
+.survey-scale-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--washi-border);
 }
 
-.form-wrapper {
+/* Modal de encuesta */
+.survey-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(18, 8, 11, 0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.survey-modal.is-open {
+  display: flex;
+}
+
+.survey-modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  height: min(88vh, 840px);
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--washi-border);
   background: #ffffff;
-  box-shadow: 0 18px 46px rgba(60, 34, 18, 0.1);
+  border: 2px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
 }
 
-.form-wrapper iframe {
+.survey-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: #1c1014;
+  color: #fdf7ef;
+  border-bottom: 2px solid var(--vermilion);
+}
+
+.survey-modal-head strong {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.08rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.survey-modal-head span {
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.survey-modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-ext-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.modal-ext-link:hover {
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background: var(--vermilion);
+}
+
+.survey-modal-body {
+  flex: 1;
+  background: #ffffff;
+}
+
+.survey-modal-body iframe {
   width: 100%;
-  height: 820px;
+  height: 100%;
   display: block;
 }
 
@@ -1006,7 +1168,8 @@ kbd {
 @media (max-width: 960px) {
   .hero-grid,
   .download-box,
-  .controls-grid {
+  .controls-grid,
+  .survey-card {
     grid-template-columns: 1fr;
   }
   .features-grid {
