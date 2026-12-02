@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINECT STRIKE 2D — Combate Arcade CPS-3 con Azure Kinect e IA</title>
+  <meta name="description" content="KINECT STRIKE 2D es un juego de combate arcade 2D estilo CPS-3 hecho en Unity 6 con Azure Kinect DK, 7 poses ML, modo historia de 6 capítulos, IA genética y minijuegos AR. Descárgalo gratis y responde la encuesta GUESS-18." />
+  <meta name="theme-color" content="#b91c1c" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Redes sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KINECT STRIKE 2D — Combate Arcade + Azure Kinect + IA" />
+  <meta property="og:description" content="Descarga KINECT STRIKE 2D gratis para Windows 64-bit (Teclado y Azure Kinect) y evalúa tu experiencia en la encuesta GUESS-18." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og-image.jpg" />
+
+  <!-- Tipografías editorial + arcade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar fija cálida estilo Dojo -->
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="Principal">
+      <a href="#inicio" class="brand">
+        <img src="favicon.svg" alt="" width="30" height="30" />
+        <span>KINECT <strong class="accent">STRIKE 2D</strong></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#juego">El juego</a></li>
+        <li><a href="#modos">Modos</a></li>
+        <li><a href="#controles">Controles</a></li>
+        <li><a href="#descarga">Descarga</a></li>
+        <li><a href="#encuesta">Encuesta</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#descarga" class="btn btn-primary btn-sm">Descargar</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO TEMÁTICO: ATARDECER EN CASTILLO SUZAKU + PÉTALOS DE SAKURA -->
+    <section id="inicio" class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <!-- Barra decorativa estilo HUD de pelea CPS-3 -->
+        <div class="arcade-hud-bar" aria-hidden="true">
+          <div class="hud-side">
+            <span class="hud-name">1P · RYU</span>
+            <div class="hud-bar"><span class="hud-fill hud-fill-p1"></span></div>
+          </div>
+          <div class="hud-ko">KO</div>
+          <div class="hud-side hud-side-right">
+            <span class="hud-name">CPU · KEN</span>
+            <div class="hud-bar"><span class="hud-fill hud-fill-p2"></span></div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light">Versión 1.0.0 · Unity 6 · Windows 64-bit</p>
+            <h1>
+              KINECT<br />
+              <span class="title-accent">STRIKE 2D</span>
+            </h1>
+            <p class="lead">
+              Pelea 2D pixel-perfect inspirada en los arcades japoneses de los 90:
+              control por cuerpo completo con <strong>Azure Kinect DK</strong>,
+              <strong>teclado listo al instante</strong>, campaña de 6 capítulos,
+              IA genética y minijuegos con Realidad Aumentada.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#descarga" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Descargar gratis (208 MB)
+              </a>
+              <a href="#encuesta" class="btn btn-hero-ghost">Responder encuesta GUESS-18</a>
+            </div>
+
+            <dl class="hero-stats">
+              <div>
+                <dt>Modos</dt>
+                <dd>Historia + 3 Minijuegos</dd>
+              </div>
+              <div>
+                <dt>Control</dt>
+                <dd>Teclado / Kinect</dd>
+              </div>
+              <div>
+                <dt>Precio</dt>
+                <dd>Gratis</dd>
+              </div>
+              <div>
+                <dt>Descarga</dt>
+                <dd>208.3 MB</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame">
+              <img src="assets/img/hero_duel.webp" alt="Combate 2D en Suzaku Castle entre Ryu y Ken en KINECT STRIKE 2D" width="1600" height="900" loading="eager" />
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                7 Poses ML + Locomoción 3D integrada
+              </div>
+            </div>
+
+            <div class="fighter-strip" aria-label="Luchadores principales">
+              <div class="fighter-chip">
+                <img src="assets/sprites/char_ryu.png" alt="Ryu" class="pixel-sprite" />
+                <div>
+                  <strong>Ryu</strong>
+                  <small>Japón</small>
+                </div>
+              </div>
+              <div class="fighter-chip">
+                <img src="assets/sprites/char_ken.png" alt="Ken" class="pixel-sprite" />
+                <div>
+                  <strong>Ken</strong>
+                  <small>EE. UU.</small>
+                </div>
+              </div>
+              <div class="fighter-chip">
+                <img src="assets/sprites/char_chunli.png" alt="Chun-Li" class="pixel-sprite" />
+                <div>
+                  <strong>Chun-Li</strong>
+                  <small>China</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EL JUEGO (Sección clara cálida papel Washi) -->
+    <section id="juego" class="section section-washi">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">El juego</p>
+          <h2>Dojo arcade clásico potenciado con visión 3D e IA</h2>
+          <p class="section-sub">
+            Construido en Unity 6 respetando la cadencia arcade de 14 FPS y sprites pixel-perfect,
+            integrado con Machine Learning postural e inteligencia artificial adaptativa.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon icon-red">🥊</div>
+            <h3>Combate CPS-3 a 14 FPS</h3>
+            <p>
+              Ryu, Ken, Chun-Li y Urien con animaciones fieles, hitboxes y hurtboxes por zona,
+              bloqueo frontal y escenarios 2.5D con parallax.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon icon-gold">⚡</div>
+            <h3>Azure Kinect integrado</h3>
+            <p>
+              Si conectas un Azure Kinect DK, el juego inicia automáticamente el detector de
+              7 poses (Random Forest + filtro 1€) y locomoción 3D. Sin sensor, juegas al instante con teclado.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon icon-indigo">🧬</div>
+            <h3>Historia e IA Genética</h3>
+            <p>
+              Campaña de 6 capítulos con diálogos narrativos y rivales cuya IA evoluciona
+              sus parámetros tácticos adaptándose a tu estilo de combate.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon icon-jade">🎥</div>
+            <h3>Espejo AR y Minijuegos</h3>
+            <p>
+              Incluye modo Espejo de Realidad Aumentada con cámara web, sigilo táctico con
+              rutas A*, balística predictiva y enjambre Flocking.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODOS Y ESCENARIOS (Banda contraste laca Dojo cálida) -->
+    <section id="modos" class="section section-dojo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-light">Escenarios y minijuegos</p>
+          <h2>Combates principales y tres desafíos tácticos</h2>
+          <p class="section-sub section-sub-light">Haz clic en cualquier captura para verla en pantalla completa.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card" data-lightbox="assets/img/story_duel.webp" data-caption="Modo Historia y Duelos Versus — Suzaku Castle (Japón), Crowded Street (China) y Tumba Olímpica (Grecia)">
+            <div class="mode-thumb">
+              <img src="assets/img/story_duel.webp" alt="Modo Historia y Duelos Versus en Japón" loading="lazy" />
+              <span class="mode-tag">6 Capítulos + Versus</span>
+            </div>
+            <div class="mode-body">
+              <h3>Modo Historia y Versus</h3>
+              <p>
+                Recorre 6 capítulos narrativos y pelea en Japón (Suzaku Castle), China (Crowded Street)
+                y Grecia (Tumba Olímpica) contra IA genética o en duelo local.
+              </p>
+            </div>
+          </article>
+
+          <article class="mode-card" data-lightbox="assets/img/hunter_assassin.webp" data-caption="Hunter Assassin 2.5D — Navegación táctica por Waypoints A* y conos de visión con Raycast">
+            <div class="mode-thumb">
+              <img src="assets/img/hunter_assassin.webp" alt="Minijuego Hunter Assassin 2.5D con rutas A*" loading="lazy" />
+              <span class="mode-tag">Waypoints A*</span>
+            </div>
+            <div class="mode-body">
+              <h3>Hunter Assassin 2.5D</h3>
+              <p>
+                Minijuego cenital de sigilo: traza rutas curvas A* rodeando coberturas, esquiva
+                linternas con oclusión por Raycast y elimina a los 10 guardias.
+              </p>
+            </div>
+          </article>
+
+          <article class="mode-card" data-lightbox="assets/img/neon_siege.webp" data-caption="Neon Siege — Lanzamiento parabólico y física predictiva en azoteas">
+            <div class="mode-thumb">
+              <img src="assets/img/neon_siege.webp" alt="Minijuego Neon Siege de física predictiva" loading="lazy" />
+              <span class="mode-tag">Física Predictiva</span>
+            </div>
+            <div class="mode-body">
+              <h3>Neon Siege</h3>
+              <p>
+                Calcula ángulos y velocidades de lanzamiento parabólico para superar obstáculos,
+                romper escudos energéticos y derrotar a Urien.
+              </p>
+            </div>
+          </article>
+
+          <article class="mode-card" data-lightbox="assets/img/kinect_studio.webp" data-caption="Pipeline Azure Kinect ML (7 poses) y Tormenta de Gou-Hadou (Flocking + Modo Espejo AR)">
+            <div class="mode-thumb">
+              <img src="assets/img/kinect_studio.webp" alt="Detector somatosensorial Azure Kinect de 7 poses" loading="lazy" />
+              <span class="mode-tag">Kinect ML + Flocking AR</span>
+            </div>
+            <div class="mode-body">
+              <h3>Kinect 7 Poses &amp; Flocking AR</h3>
+              <p>
+                Clasificación postural de 44 métricas en tiempo real y minijuego <em>Tormenta de Gou-Hadou</em>
+                con bandadas Flocking y fondo en Realidad Aumentada.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTROLES (Sección clara papel Washi) -->
+    <section id="controles" class="section section-washi">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Controles</p>
+          <h2>Domina el combate con teclado o con tu cuerpo</h2>
+          <p class="section-sub">
+            El sistema híbrido funciona al 100 % con teclado en cualquier PC, y activa automáticamente las 7 poses + locomoción si conectas Azure Kinect DK.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Selector de controles">
+          <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="tab-keyboard">⌨️ Teclado</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-kinect">🧍 Azure Kinect (7 Poses + 3D)</button>
+        </div>
+
+        <!-- Tab Teclado -->
+        <div class="tab-panel is-active" id="tab-keyboard" role="tabpanel">
+          <div class="controls-grid">
+            <div class="control-group">
+              <h3>Movimiento y Combate</h3>
+              <ul class="key-list">
+                <li><span>Moverse izquierda / derecha</span><span class="keys"><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd></span></li>
+                <li><span>Saltar</span><span class="keys"><kbd>↑</kbd> o <kbd>W</kbd></span></li>
+                <li><span>Agacharse</span><span class="keys"><kbd>↓</kbd> o <kbd>S</kbd></span></li>
+                <li><span>Puño ligero / fuerte</span><span class="keys"><kbd>J</kbd> / <kbd>K</kbd> o <kbd>Num 1</kbd> <kbd>Num 2</kbd></span></li>
+                <li><span>Patada ligera / fuerte</span><span class="keys"><kbd>U</kbd> / <kbd>I</kbd> o <kbd>Num 4</kbd> <kbd>Num 5</kbd></span></li>
+                <li><span>Confirmar / Pausar</span><span class="keys"><kbd>Enter</kbd> / <kbd>Esc</kbd> o <kbd>P</kbd></span></li>
+              </ul>
+            </div>
+
+            <div class="control-group">
+              <h3>Atajos en Vivo (HUD y Kinect)</h3>
+              <ul class="key-list">
+                <li><span>Mostrar / Ocultar HUD Kinect</span><span class="keys"><kbd>F1</kbd></span></li>
+                <li><span>Activar / Desactivar Auto-Spacing</span><span class="keys"><kbd>F2</kbd></span></li>
+                <li><span>Recalibrar centro corporal 3D</span><span class="keys"><kbd>F3</kbd></span></li>
+                <li><span>Cambiar modo (Paso / Inclinación / Off)</span><span class="keys"><kbd>F4</kbd></span></li>
+                <li><span>Invertir eje horizontal (Espejo X)</span><span class="keys"><kbd>F5</kbd></span></li>
+                <li><span>Reconectar Azure Kinect en caliente</span><span class="keys"><kbd>F6</kbd></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Kinect -->
+        <div class="tab-panel" id="tab-kinect" role="tabpanel">
+          <div class="poses-grid">
+            <div class="pose-card">
+              <img src="assets/sprites/pose_idle.png" alt="Pose Idle" class="pixel-sprite" />
+              <strong>Guardia (Idle)</strong>
+              <span>Posición neutral</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_punch_left.png" alt="Puño Izquierdo" class="pixel-sprite" />
+              <strong>Puño Izquierdo</strong>
+              <span>Golpe ligero (1x)</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_punch_right.png" alt="Puño Derecho" class="pixel-sprite" />
+              <strong>Puño Derecho</strong>
+              <span>Golpe fuerte (1x)</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_kick_left.png" alt="Patada Izquierda" class="pixel-sprite" />
+              <strong>Patada Izquierda</strong>
+              <span>Patada rápida (1x)</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_kick_right.png" alt="Patada Derecha" class="pixel-sprite" />
+              <strong>Patada Derecha</strong>
+              <span>Patada fuerte (1x)</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_crouch.png" alt="Agacharse" class="pixel-sprite" />
+              <strong>Agacharse</strong>
+              <span>Esquiva baja</span>
+            </div>
+            <div class="pose-card">
+              <img src="assets/sprites/pose_block.png" alt="Bloqueo" class="pixel-sprite" />
+              <strong>Bloqueo</strong>
+              <span>Defensa alta</span>
+            </div>
+          </div>
+
+          <div class="kinect-callout">
+            <strong>+ Locomoción 3D en tiempo real:</strong> Da un paso lateral (o cambia a inclinación de torso con <kbd>F4</kbd>) para caminar y eleva la pelvis para saltar.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DESCARGA (Banda contraste laca Dojo cálida) -->
+    <section id="descarga" class="section section-dojo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-light">Descarga directa</p>
+          <h2>Juega KINECT STRIKE 2D gratis</h2>
+          <p class="section-sub section-sub-light">
+            Paquete portable para Windows 64-bit. No requiere instalar Unity ni Python.
+          </p>
+        </div>
+
+        <div class="download-box">
+          <div class="download-main">
+            <div class="download-meta">
+              <span class="pill">v1.0.0</span>
+              <span class="pill">Windows 10 / 11 (64-bit)</span>
+              <span class="pill pill-gold">Kinect Opcional</span>
+            </div>
+            <h3>KINECT STRIKE 2D — Edición Completa</h3>
+            <p class="download-desc">
+              Incluye las 8 escenas (Modo Historia de 6 capítulos, Versus en 3 escenarios y los 3 minijuegos),
+              modo Espejo AR y el servicio automático de Azure Kinect integrado.
+            </p>
+
+            <div class="download-actions">
+              <a
+                href="https://github.com/MarcoXMarquez/SF3-Kinect-Strike/releases/download/v1.0.0/kinectStrike.zip"
+                class="btn btn-primary btn-lg"
+                download
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Descargar kinectStrike.zip (208.3 MB)
+              </a>
+              <a
+                href="https://github.com/MarcoXMarquez/SF3-Kinect-Strike/releases/tag/v1.0.0"
+                class="btn btn-hero-ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver release en GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="install-steps">
+            <h4>Instalación en 3 pasos</h4>
+            <ol>
+              <li>Descarga el archivo <code>kinectStrike.zip</code> (208.3 MB).</li>
+              <li>Haz clic derecho → <strong>Extraer todo</strong> para descomprimir toda la carpeta <code>kinectStrike/</code>.</li>
+              <li>Abre la carpeta extraída y ejecuta <code>KINECT STRIKE 2D.exe</code>.</li>
+            </ol>
+            <p class="smartscreen-note">
+              <strong>Nota de Windows SmartScreen:</strong> Si Windows muestra <em>"Protegió su PC"</em> por ser un proyecto universitario sin firma comercial, haz clic en <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ENCUESTA GUESS-18 (Sobre papel Washi claro: integración perfecta con Google Form) -->
+    <section id="encuesta" class="section section-washi">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Evaluación académica · GUESS-18</p>
+          <h2>¿Ya jugaste? Cuéntanos qué te pareció</h2>
+          <p class="section-sub">
+            Tu respuesta nos ayuda a evaluar la experiencia de usuario con la escala validada
+            <strong>GUESS-18</strong> (18 preguntas en escala de 1 a 7, toma ~3 minutos).
+          </p>
+        </div>
+
+        <div class="guess-dims" aria-label="Dimensiones evaluadas por GUESS-18">
+          <span class="dim-pill">Usabilidad / Jugabilidad</span>
+          <span class="dim-pill">Narrativa</span>
+          <span class="dim-pill">Inmersión</span>
+          <span class="dim-pill">Disfrute</span>
+          <span class="dim-pill">Libertad creativa</span>
+          <span class="dim-pill">Estética de audio</span>
+          <span class="dim-pill">Gratificación personal</span>
+          <span class="dim-pill">Conectividad social</span>
+          <span class="dim-pill">Estética visual</span>
+        </div>
+
+        <div class="survey-actions">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir encuesta en una pestaña nueva ↗
+          </a>
+        </div>
+
+        <div class="form-wrapper">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLScOPhNpH6CZwuQzpFYttt1UyPeop8l1pPyvVo4XB_vlBKEIhw/viewform?embedded=true"
+            title="Kinect Strike 2D — Encuesta de experiencia de juego (GUESS-18)"
+            loading="lazy"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+          >
+            Cargando encuesta GUESS-18…
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand brand-light">
+          <img src="favicon.svg" alt="" width="24" height="24" />
+          <span>KINECT <strong class="accent-gold">STRIKE 2D</strong></span>
+        </div>
+        <p class="footer-note">
+          Proyecto Final · Desarrollo de Software para Juegos · UNSA · Equipo: Marco, Sebas y Kevin.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#descarga">Descargar</a>
+        <a href="#encuesta">Encuesta GUESS-18</a>
+        <a href="https://github.com/MarcoXMarquez/SF3-Kinect-Strike" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para capturas -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de captura">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">✕</button>
+    <figure class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
