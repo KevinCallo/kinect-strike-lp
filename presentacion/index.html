@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINECT STRIKE 2D — Presentación Técnica Final (Flocking, AR, IA Genética y Kinect 3D)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="deck.css" />
+</head>
+<body>
+  <!-- Barra superior de navegación -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="../favicon.svg" alt="" width="24" height="24" />
+      KINECT <span>STRIKE 2D</span> · Sustentación Final
+    </div>
+
+    <div class="topbar-center">
+      <span class="slide-counter" id="slideCounter">01 / 12</span>
+      <span>·</span>
+      <span id="slideTopTitle">Portada</span>
+    </div>
+
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="btnPrev" type="button" title="Anterior (←)">← Anterior</button>
+      <button class="ctrl-btn" id="btnNext" type="button" title="Siguiente (→)">Siguiente →</button>
+      <button class="ctrl-btn" id="btnOverview" type="button" title="Vista general (G)">Índice (G)</button>
+      <button class="ctrl-btn" id="btnFullscreen" type="button" title="Pantalla completa (F)">Pantalla Completa</button>
+      <button class="ctrl-btn ctrl-btn-accent" id="btnPrint" type="button" title="Exportar a PDF">Exportar PDF</button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Contenedor de las 12 Diapositivas -->
+  <main class="deck">
+    <!-- ================================================================== -->
+    <!-- SLIDE 01: PORTADA -->
+    <!-- ================================================================== -->
+    <section class="slide slide-cover is-active" data-title="Portada">
+      <div class="slide-inner">
+        <div class="cover-hud">
+          <div class="hud-bar"><div class="hud-fill-1"></div></div>
+          <div class="hud-ko">KO</div>
+          <div class="hud-bar"><div class="hud-fill-2"></div></div>
+        </div>
+
+        <div class="grid-2-wide" style="align-items: center;">
+          <div>
+            <p class="slide-kicker">Universidad Nacional de San Agustín (UNSA) · 2026-B</p>
+            <h1 class="cover-title">KINECT<br /><span>STRIKE 2D</span></h1>
+            <p class="slide-lead" style="margin-top: 0.9rem; font-size: 1.08rem;">
+              Sustentación técnica de avances finales: <strong>Flocking (Boids de Reynolds)</strong>,
+              <strong>Modo Espejo de Realidad Aumentada</strong>, <strong>Modo Historia (6 Capítulos)</strong>,
+              <strong>IA Genética</strong>, <strong>Locomoción 3D + Bridge Kinect integrado</strong>,
+              <strong>Landing Page Vercel</strong> y evaluación <strong>GUESS-18</strong>.
+            </p>
+
+            <div class="badge-row" style="margin-top: 1.25rem;">
+              <span class="pill">Curso: Desarrollo de Software para Juegos</span>
+              <span class="pill">Motor: Unity 6 · Windows 64-bit</span>
+              <span class="pill">Equipo: Marco · Sebas · Kevin</span>
+            </div>
+
+            <p style="margin-top: 1.35rem; font-size: 0.82rem; color: var(--dojo-muted); font-family: 'JetBrains Mono', monospace;">
+              Controles de presentación: [←] [→] navegar · [G] índice · [F] pantalla completa · [Exportar PDF]
+            </p>
+          </div>
+
+          <div class="cover-img-frame">
+            <img src="../assets/img/hero_duel.webp" alt="Duelo Suzaku Castle en KINECT STRIKE 2D" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 02: ARQUITECTURA DE INTEGRACIÓN -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" data-title="Arquitectura de Avances Finales">
+      <div class="slide-inner">
+        <p class="slide-kicker">01 · Panorama Técnico (Desde Flocking hasta Entrega Final)</p>
+        <h2 class="slide-title">Arquitectura desacoplada de los 6 módulos finales</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Flocking Reynolds</h3>
+            <p>
+              Implementado sobre <code>ISteeringBehavior</code> e <code>ISteeringAgent</code>:
+              <code>FlockingBehavior.cs</code>, <code>FlockingBoidAgent.cs</code> y
+              <code>FlockingSwarmMinigame.cs</code> (32 proyectiles Gou-Hadou + evasión de pilares AABB + Parry Pulse).
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>2. Modo Espejo AR</h3>
+            <p>
+              <code>ARCameraMirrorBackground.cs</code> usa <code>WebCamTexture</code> nativo de Unity
+              en una capa trasera (<code>SortingOrder -1000</code>), ocultando solo los renderers del escenario sin tocar físicas.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>3. Modo Historia (6 Caps.)</h3>
+            <p>
+              <code>StoryCampaignProgress.cs</code> y <code>StoryPrologueController.cs</code> enlazan
+              6 capítulos jugables + epílogo combinando duelos 2D, sigilo A*, balística predictiva y Flocking AR.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>4. IA Enemiga Genética</h3>
+            <p>
+              <code>GeneticEnemyEvolver.cs</code> evoluciona cromosomas de 7 genes (<code>FighterGenome</code>)
+              por ronda, inyectados en <code>StoryEnemyAIInput.cs</code> vía <code>IFighterInput</code> con persistencia JSON.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>5. Kinect 3D + Bridge .exe</h3>
+            <p>
+              Locomoción corporal 3D (<code>pelvis_x/y</code>, <code>torso_lean_x</code>) en
+              <code>KinectFighterInput.cs</code> + servicio autocontenido <code>KinectBridge.exe</code>
+              (Random Forest en NumPy puro, 38 KB) lanzado por <code>KinectBridgeLauncher.cs</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>6. Release, Vercel &amp; GUESS-18</h3>
+            <p>
+              Build Win64 depurado a 8 escenas (<code>kinectStrike.zip</code>, 208.3 MB en GitHub Releases <code>v1.0.0</code>),
+              Landing Page en <strong>Vercel</strong> y formulario <strong>GUESS-18</strong> integrado.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 03: FLOCKING (1/2) MODELO MATEMÁTICO -->
+    <!-- ================================================================== -->
+    <section class="slide slide-dojo" data-title="Flocking (1/2): Modelo Matemático">
+      <div class="slide-inner">
+        <p class="slide-kicker">02 · Inteligencia Artificial Colectiva · FlockingBehavior.cs</p>
+        <h2 class="slide-title">Flocking de Craig Reynolds: 5 fuerzas vectoriales</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Formulación exacta en CalculateSteering()</h3>
+            <div class="formula-box">
+1. Separación (r = 0.95 m, w = 2.00):
+   sepSum -= (toOther / dist) / max(0.15, dist)
+
+2. Alineación (R = 2.50 m, w = 1.25):
+   avgVel = Σ(v_j) / N  →  steer(avgVel.norm * MaxSpeed - v_i)
+
+3. Cohesión (R = 2.50 m, w = 1.05):
+   center = Σ(p_j) / N  →  steer((center - p_i).norm * MaxSpeed - v_i)
+
+4. Evasión Pilares AABB (margin = 0.55 m, w = 3.20):
+   closest = Clamp(pos, rect.min, rect.max)
+   totalForce += steer(away) * w * (0.4 + 1 - dist/margin)
+
+5. Seek / Flee Reactivo (Parry Pulse [ESPACIO]):
+   Normal: Seek(Ryu, w = 0.72)  |  Parry (r = 3.5 m): Flee(w = 2.90)
+   F_total = ClampMagnitude(totalForce, MaxForce * 2.5)
+            </div>
+            <p style="margin-top: 0.5rem;">
+              Cada subfuerza se normaliza a <code>MaxSpeed</code> y se acota con <code>MaxForce</code> para evitar
+              explosiones numéricas cuando varios proyectiles convergen cerca de un pilar.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Parámetros reales (FlockingBoidAgent &amp; Arena)</h3>
+            <table class="tech-table">
+              <thead>
+                <tr><th>Parámetro</th><th>Valor</th><th>Rol técnico</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>swarmSize</code></td><td><strong>32 boids</strong></td><td>Proyectiles Gou-Hadou simultáneos</td></tr>
+                <tr><td><code>maxSpeed / minSpeed</code></td><td><code>3.9 / 1.6</code></td><td>Mantiene flujo continuo sin frenarse</td></tr>
+                <tr><td><code>maxForce</code></td><td><code>6.2</code></td><td>Agilidad de giro por frame</td></tr>
+                <tr><td><code>boundaryMargin / Turn</code></td><td><code>0.85 / 10.5</code></td><td>Contención suave dentro de 18.3×8.85 m</td></tr>
+                <tr><td><code>parryRadius / Cooldown</code></td><td><code>3.2 m / 1.45 s</code></td><td>Ventana táctica del pulso [ESPACIO]</td></tr>
+                <tr><td><code>requiredOrbsForPortal</code></td><td><strong>5 Orbes Denjin</strong></td><td>Desbloquea el portal Rinnegan</td></tr>
+              </tbody>
+            </table>
+            <div class="badge-row">
+              <span class="pill">TrailRenderer compartido</span>
+              <span class="pill">Tinte Magenta → Cian en Parry</span>
+              <span class="pill">FlockingMinigameBuilder.cs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 04: FLOCKING (2/2) SIMULADOR EN VIVO -->
+    <!-- ================================================================== -->
+    <section class="slide slide-dojo" id="slide-flocking-sim" data-title="Flocking (2/2): Simulador Interactivo">
+      <div class="slide-inner">
+        <p class="slide-kicker">03 · Demostración Interactiva en Vivo · Tormenta de Gou-Hadou</p>
+        <h2 class="slide-title">Simulación real de 32 Boids, Pilares AABB y Parry Pulse</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2-wide">
+          <div class="card sim-box">
+            <canvas id="flockingCanvas" class="sim-canvas"></canvas>
+            <div class="sim-controls">
+              <label class="sim-toggle"><input type="checkbox" id="chkSep" checked /> Separación (2.0)</label>
+              <label class="sim-toggle"><input type="checkbox" id="chkAli" checked /> Alineación (1.25)</label>
+              <label class="sim-toggle"><input type="checkbox" id="chkCoh" checked /> Cohesión (1.05)</label>
+              <button type="button" class="sim-btn sim-btn-cyan" id="btnParryPulse">⚡ Pulso Parry [ESPACIO / Clic]</button>
+            </div>
+            <p style="font-size: 0.8rem;">
+              Mueve el ratón sobre la arena para desplazar a <strong>Ryu (punto rojo)</strong> y haz clic o pulsa <code>ESPACIO</code> para disparar la onda Parry.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Qué validar durante la sustentación</h3>
+            <ul class="clean-list">
+              <li><strong>Comportamiento emergente:</strong> ningún proyectil sigue una ruta preprogramada; la formación grupal nace únicamente de las 3 reglas locales.</li>
+              <li><strong>División en pilares físicos:</strong> al acercarse a los 4 bloques AABB, la fuerza de evasión (<code>w = 3.2</code>) divide la bandada y la cohesión la reagrupa detrás.</li>
+              <li><strong>Ablación en vivo:</strong> desactiva <em>Separación</em> para ver cómo colapsan entre sí, o desactiva <em>Cohesión</em> para observar dispersión total.</li>
+              <li><strong>Integración en Unity:</strong> <code>FlockingSwarmMinigame.cs</code> conecta esta física con sprites CPS-3, Screen Shake, SFX, 5 Orbes Denjin y el <strong>Capítulo V</strong> del Modo Historia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 05: REALIDAD AUMENTADA (1/2) ARQUITECTURA -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" data-title="Realidad Aumentada (1/2): WebCamTexture">
+      <div class="slide-inner">
+        <p class="slide-kicker">04 · Realidad Aumentada Nativa · ARCameraMirrorBackground.cs</p>
+        <h2 class="slide-title">Modo Espejo AR sin SDK externos ni plugins pesados</h2>
+        <div class="accent-rule"></div>
+
+        <div class="pipeline">
+          <div class="pipe-node">WebCamTexture.devices</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">Prioridad isFrontFacing</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">WebCamTexture (1280×720 @ 30fps)</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">Canvas SortingOrder -1000</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">RawImage + Mirror + AspectRatioFitter</div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1rem;">
+          <article class="card">
+            <h3>Pipeline geométrico por frame</h3>
+            <ul class="clean-list">
+              <li><strong>Cero dependencias externas:</strong> al usar <code>UnityEngine.WebCamTexture</code>, funciona directamente tanto en Unity Editor como en el ejecutable <code>.exe</code> de Windows 64-bit.</li>
+              <li><strong>Plano de fondo dedicado:</strong> <code>EnsureARCanvas()</code> instancia un <code>Canvas</code> en <code>ScreenSpaceCamera</code> con <code>planeDistance = 20f</code> y <code>sortingOrder = -1000</code> detrás de toda la escena 2D.</li>
+              <li><strong>Corrección dinámica de video:</strong> <code>UpdateVideoAspectAndMirror()</code> ajusta <code>aspectRatio = width / height</code>, compensa <code>videoVerticallyMirrored</code>, rota según <code>videoRotationAngle</code> y aplica espejo horizontal (<code>scaleX = -1</code>).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Coexistencia con Hardware y Tolerancia a Fallos</h3>
+            <ul class="clean-list">
+              <li><strong>Sin conflicto con Azure Kinect:</strong> el sensor de profundidad opera en <code>ColorResolution.Off</code> (solo ToF), mientras AR prioriza la webcam integrada (<code>isFrontFacing</code>).</li>
+              <li><strong>Control inmediato:</strong> tecla <code>[F8]</code> alterna entre escenario 2D y Modo Espejo AR en plena pelea o durante el minijuego de Flocking con banner de estado.</li>
+              <li><strong>Fallback seguro:</strong> si el equipo del evaluador no tiene cámara web, <code>StartWebcamFeed()</code> retorna <code>false</code>, muestra aviso y mantiene intacto el fondo 2D sin excepciones.</li>
+              <li><strong>Liberación limpia:</strong> al desactivar o salir, ejecuta <code>webCamTexture.Stop()</code> y <code>Destroy()</code> para liberar el driver de Windows.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 06: REALIDAD AUMENTADA (2/2) DEMO INTERACTIVA DE CAPAS -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" id="slide-ar-layers" data-title="Realidad Aumentada (2/2): Swap No Destructivo">
+      <div class="slide-inner">
+        <p class="slide-kicker">05 · Separación Visual vs Física · Demostración Interactiva</p>
+        <h2 class="slide-title">Swap no destructivo: el combate y las físicas no se alteran</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <div class="ar-stage-demo" id="arStageDemo">
+              <div class="ar-layer-webcam">CAPA -1000 · WebCamTexture (Espejo AR en vivo)</div>
+              <div class="ar-layer-stage"></div>
+              <div class="ar-fighters">
+                <img src="../assets/sprites/char_ryu.png" alt="Ryu" />
+                <img src="../assets/sprites/char_ken.png" alt="Ken" style="transform: scaleX(-1);" />
+              </div>
+              <div class="ar-layer-physics">
+                <span>BoxCollider2D · Suelo Y = 0 (INTACTO)</span>
+                <span>Hitboxes / Hurtboxes / Rigidbody2D: ACTIVOS</span>
+              </div>
+              <div class="ar-banner" id="arDemoBanner">MODO ESCENARIO 2D (Suzaku Castle) — Pulsa [F8] o el botón para probar AR</div>
+            </div>
+
+            <div style="margin-top: 0.8rem; display: flex; gap: 0.65rem; align-items: center;">
+              <button type="button" class="sim-btn" id="btnToggleAR">Simular Activación Modo AR [F8]</button>
+              <span style="font-size: 0.82rem; color: var(--ink-muted);">Observa cómo desaparece únicamente <code>Stage_*</code> mientras el suelo y los luchadores siguen activos.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Cómo funciona CacheStageRenderers()</h3>
+            <div class="formula-box">
+1. Busca raíces "Stage_*" / "ArenaBackground" o lista explícita.
+2. Guarda únicamente SpriteRenderer / MeshRenderer y su estado original.
+3. SetARMode(true):
+   - SetStageRenderersVisible(false)  // Solo .enabled = false
+   - arCanvasObject.SetActive(true)   // Fondo cámara vivo
+4. SetARMode(false):
+   - Restaura exactamente originalRendererStates[i]
+            </div>
+            <p style="margin-top: 0.6rem;">
+              <strong>Resultado arquitectónico:</strong> ningún <code>GameObject</code> jugable se destruye ni se reinstancia,
+              evitando pausas de GC y garantizando paridad total de hitboxes entre modo clásico y modo AR.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 07: MODO HISTORIA (6 CAPÍTULOS INTERACTIVO) -->
+    <!-- ================================================================== -->
+    <section class="slide slide-dojo" data-title="Modo Historia: 6 Capítulos + Epílogo">
+      <div class="slide-inner">
+        <p class="slide-kicker">06 · Campaña Unificada · StoryCampaignProgress.cs &amp; StoryPrologueController.cs</p>
+        <h2 class="slide-title">Modo Historia completo: 6 Capítulos multi-género + Epílogo</h2>
+        <div class="accent-rule"></div>
+
+        <div class="chapter-tabs" role="tablist">
+          <button class="chap-btn is-active" type="button">Cap. I · Japón</button>
+          <button class="chap-btn" type="button">Cap. II · Sigilo</button>
+          <button class="chap-btn" type="button">Cap. III · China</button>
+          <button class="chap-btn" type="button">Cap. IV · Asedio</button>
+          <button class="chap-btn" type="button">Cap. V · Flocking</button>
+          <button class="chap-btn" type="button">Cap. VI · Grecia</button>
+          <button class="chap-btn" type="button">Epílogo</button>
+        </div>
+
+        <div class="card chapter-view">
+          <div>
+            <p class="pill" id="chapScene" style="margin-bottom: 0.65rem;">Sandbox_Sebas · BGM_Japan</p>
+            <h3 id="chapHeader" style="font-size: 1.45rem; margin-bottom: 0.5rem;">CAPÍTULO I / VI</h3>
+            <p style="color: var(--cyan); font-weight: 700; font-size: 0.88rem; margin-bottom: 0.65rem;" id="chapGenre"></p>
+            <p id="chapDesc" style="font-size: 0.96rem;"></p>
+
+            <div class="badge-row" style="margin-top: 1rem;">
+              <span class="pill">Máquina de escribir 44 chars/s</span>
+              <span class="pill">Fade cinemático + BGM por capítulo</span>
+              <span class="pill">Voz 05_Now_Fight.wav en Resources</span>
+            </div>
+          </div>
+
+          <div>
+            <img id="chapImg" src="../assets/img/hero_duel.webp" alt="Captura del capítulo seleccionado" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 08: IA GENÉTICA (1/2) CROMOSOMA Y FITNESS -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" data-title="IA Genética (1/2): Cromosoma y Fitness">
+      <div class="slide-inner">
+        <p class="slide-kicker">07 · Inteligencia Artificial Evolutiva · GeneticEnemyEvolver.cs</p>
+        <h2 class="slide-title">Cromosoma de 7 genes y función de evaluación Fitness</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cromosoma táctico (FighterGenome)</h3>
+            <table class="tech-table">
+              <thead>
+                <tr><th>Gen</th><th>Rango acotado</th><th>Efecto en StoryEnemyAIInput</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>reactionInterval</code></td><td><code>0.12 – 0.50 s</code></td><td>Velocidad de respuesta táctica</td></tr>
+                <tr><td><code>guardChance</code></td><td><code>0.10 – 0.85</code></td><td>Probabilidad de bloqueo frontal</td></tr>
+                <tr><td><code>aggression</code></td><td><code>0.25 – 0.90</code></td><td>Presión ofensiva y acercamiento</td></tr>
+                <tr><td><code>heavyBias</code></td><td><code>0.10 – 0.85</code></td><td>Preferencia por ataques fuertes</td></tr>
+                <tr><td><code>kickBias</code></td><td><code>0.15 – 0.85</code></td><td>Balance patadas vs puñetazos</td></tr>
+                <tr><td><code>jumpChance</code></td><td><code>0.02 – 0.25</code></td><td>Frecuencia de saltos ofensivos</td></tr>
+                <tr><td><code>retreatBias</code></td><td><code>0.10 – 0.65</code></td><td>Espaciado defensivo / retirada</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Función de Fitness (ReportRoundOutcome)</h3>
+            <div class="formula-box">
+Fitness = 1.4 · max(0, damageDealtToPlayer)
+        + 1.0 · max(0, aiRemainingHealth)
+        + (aiWon ? 40.0 : 0.0)
+        + Clamp(roundDurationSeconds · 0.25, 0, 15)
+            </div>
+            <h3 style="margin-top: 1rem;">Modulación narrativa por capítulo</h3>
+            <ul class="clean-list">
+              <li><strong><code>Chapter1_Calibration</code>:</strong> suaviza reacción (<code>+0.08 s</code>) y limita guardia (<code>×0.75</code>) para ofrecer una curva inicial justa.</li>
+              <li><strong><code>Chapter6_BossAdaptive</code>:</strong> acelera reacción (<code>-0.06 s</code>), eleva guardia (<code>+0.12</code>) y agresividad (<code>+0.10</code>) en el jefe final Urien.</li>
+              <li><strong>Integración limpia:</strong> <code>StoryEnemyAIInput.cs</code> implementa <code>IFighterInput</code>, manteniendo la lógica de combate 100 % desacoplada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 09: IA GENÉTICA (2/2) SIMULADOR EVOLUTIVO -->
+    <!-- ================================================================== -->
+    <section class="slide slide-dojo" data-title="IA Genética (2/2): Ciclo Evolutivo y Persistencia">
+      <div class="slide-inner">
+        <p class="slide-kicker">08 · Evolución en Vivo y Persistencia JSON · GeneticEnemyEvolver.cs</p>
+        <h2 class="slide-title">Ciclo generacional: Elitismo, Torneo, Cruce y Mutación</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Simulador en vivo de EvolveNextGeneration()</h3>
+            <div class="ga-telemetry" id="gaTelemetry">GEN #1 | POBLACIÓN: 8 | ELITE TOP-2 | BEST FIT: 0</div>
+            <div class="ga-bars" id="gaBars"></div>
+            <div style="margin-top: 0.9rem; display: flex; gap: 0.6rem;">
+              <button type="button" class="sim-btn" id="btnEvolveGen">🧬 Evolucionar Siguiente Generación</button>
+              <button type="button" class="sim-btn sim-btn-cyan" id="btnResetGen">Reiniciar Población</button>
+            </div>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+              En verde/cian aparecen los <strong>Top-2 Élites</strong> clonados sin mutar; los otros 6 nacen por torneo, cruce híbrido y mutación.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Operadores evolutivos y persistencia real</h3>
+            <ul class="clean-list">
+              <li><strong>Población fija:</strong> <code>PopulationSize = 8</code> individuos; cada ronda evalúa un individuo y al completar los 8 avanza a <code>generation++</code>.</li>
+              <li><strong>Elitismo Top-2:</strong> preserva intactos los 2 genomas con mayor Fitness histórico de la generación.</li>
+              <li><strong>Selección por Torneo (k = 3):</strong> elige el mejor de 3 candidatos aleatorios para cada padre.</li>
+              <li><strong>Cruce Híbrido:</strong> <code>Lerp(a, b, α)</code> aritmético (<code>α ∈ [0.25, 0.75]</code>) para genes continuos + cruce uniforme para probabilidades.</li>
+              <li><strong>Mutación + Clamp:</strong> <code>MutationRate = 0.28</code>, <code>MutationStep = ±0.14</code> seguido de <code>ClampGenes()</code>.</li>
+              <li><strong>Persistencia en el <code>.exe</code>:</strong> guardado automático en <code>Application.persistentDataPath/story_ai_genetics.json</code> + telemetría HUD (<code>GEN #X | IND Y/8 | BEST FIT</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 10: AZURE KINECT (1/2) LOCOMOCIÓN 3D Y SALTO -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" data-title="Azure Kinect (1/2): Locomoción 3D y Salto">
+      <div class="slide-inner">
+        <p class="slide-kicker">09 · Control Corporal Completo · KinectFighterInput.cs &amp; KinectUDPReceiver.cs</p>
+        <h2 class="slide-title">Locomoción lateral 3D y detección de salto por pelvis</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>Telemetría cinemática añadida al paquete UDP (30 Hz)</h3>
+            <div class="formula-box">
+// Payload UDP JSON (puerto 5005)
+"pelvis_x": joints[0].x,  "pelvis_y": joints[0].y,
+"torso_lean_x": joints[2].x - joints[0].x
+
+// 1. Modo Paso Lateral (default):
+dx = (pelvis_x - baseX) * (invertX ? -1 : 1)  →  caminar si |dx| > 0.16 m
+
+// 2. Modo Inclinación de Torso [F4]:
+lean = torso_lean_x * (invertX ? -1 : 1)      →  caminar si |lean| > 0.09 m
+
+// 3. Salto somatosensorial (eje +Y apunta hacia abajo en Azure Kinect):
+elevationUp = calibratedBaseY - pelvis_y ≥ 0.14 m
+            </div>
+            <ul class="clean-list" style="margin-top: 0.65rem;">
+              <li><strong>Anti-rebotes robustos:</strong> autocalibración del centro en warmup (<code>0.4 s</code>), bloqueo de caminar durante ataques/guardia, cooldown de salto (<code>0.55 s</code>) y supresión post-agachado (<code>0.45 s</code>).</li>
+              <li><strong>Atajos en vivo:</strong> <code>[F1]</code> HUD · <code>[F2]</code> Auto-Walk · <code>[F3]</code> Recalibrar centro · <code>[F4]</code> Cambiar modo · <code>[F5]</code> Espejo X · <code>[F6]</code> Reconectar Kinect.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3>Estudio de 7 Poses ML + Cinemática 3D</h3>
+              <p style="margin-bottom: 0.75rem;">
+                Las 7 poses discretas (<em>idle, punch_left/right, kick_left/right, crouch, block</em>) en modo disparo único se combinan ahora con desplazamiento y salto corporal real.
+              </p>
+            </div>
+            <img src="../assets/img/kinect_studio.webp" alt="Azure Kinect 7 Poses Studio" style="width: 100%; border-radius: 10px; border: 1px solid var(--washi-border);" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 11: AZURE KINECT (2/2) KINECTBRIDGE AUTOCONTENIDO -->
+    <!-- ================================================================== -->
+    <section class="slide slide-dojo" data-title="Azure Kinect (2/2): KinectBridge Integrado">
+      <div class="slide-inner">
+        <p class="slide-kicker">10 · Experiencia Cero-Configuración · KinectBridgeLauncher.cs &amp; KinectBridge.exe</p>
+        <h2 class="slide-title">Eliminación de Python manual: servicio integrado en el .exe</h2>
+        <div class="accent-rule"></div>
+
+        <div class="pipeline">
+          <div class="pipe-node">KINECT STRIKE 2D.exe</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">KinectBridgeLauncher (BeforeSceneLoad)</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">StreamingAssets/KinectBridge.exe (oculto)</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">UDP 127.0.0.1:5005</div><span class="pipe-arrow">→</span>
+          <div class="pipe-node">KinectUDPReceiver</div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 0.9rem;">
+          <article class="card">
+            <h3>Compresión ML a NumPy puro (Paridad Exacta)</h3>
+            <ul class="clean-list">
+              <li><strong>Problema resuelto:</strong> empaquetar <code>scikit-learn</code> arrastraba <code>scipy</code>/<code>torch</code> (&gt; 2 GB).</li>
+              <li><strong>Solución:</strong> <code>build_kinect_bridge.py</code> exporta los <strong>200 árboles</strong> del Random Forest (44 features posturales) a <code>gesture_forest.npz</code> (solo <strong>38.0 KB</strong>) evaluado en NumPy puro.</li>
+              <li><strong>Paridad matemática verificada:</strong> error máximo absoluto <code>max_diff = 2.86e-08</code> frente a <code>scikit-learn</code> (exactitud de máquina <code>float32</code>).</li>
+              <li><strong>DLLs autocontenidas:</strong> incluye <code>k4a.dll</code>, <code>k4arecord.dll</code>, <code>k4abt.dll</code>, <code>depthengine_2_0.dll</code>, <code>directml.dll</code>, <code>onnxruntime.dll</code> y <code>dnn_model_2_0_lite_op11.onnx</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Seguridad operativa y pruebas validadas</h3>
+            <ul class="clean-list">
+              <li><strong>Cero procesos fantasma:</strong> Unity pasa <code>--parent-pid &lt;PID&gt;</code>; si el juego cierra o crashea, el watchdog de Windows libera el USB del Kinect y cierra el bridge en <strong>0.23 s</strong>.</li>
+              <li><strong>Modo teclado automático:</strong> si no hay Azure Kinect conectado en USB 3.0, consulta <code>device_get_installed_count()</code> y sale limpiamente con código <code>2</code> en <code>&lt; 0.5 s</code>.</li>
+              <li><strong>Reconexión en caliente:</strong> si el usuario conecta el sensor después de abrir el juego, basta pulsar <code>[F6]</code>.</li>
+              <li><strong>Diagnóstico persistente:</strong> guarda log en <code>persistentDataPath/kinect_bridge.log</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 12: DESPLIEGUE FINAL, VERCEL, GUESS-18 Y CIERRE -->
+    <!-- ================================================================== -->
+    <section class="slide slide-washi" data-title="Despliegue, Landing Page y GUESS-18">
+      <div class="slide-inner">
+        <p class="slide-kicker">11 · Entrega Pública y Evaluación UX · Producción</p>
+        <h2 class="slide-title">Ejecutable Win64, Landing Page Vercel y Encuesta GUESS-18</h2>
+        <div class="accent-rule"></div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Ejecutable Windows 64-bit</h3>
+            <ul class="clean-list">
+              <li><strong>Build depurado:</strong> exactamente las 8 escenas oficiales, <code>companyName = UNSA_KinectStrike</code> y audio completo en <code>Resources/</code>.</li>
+              <li><strong>Distribución pública:</strong> GitHub Releases <code>v1.0.0</code> → <code>kinectStrike.zip</code> (<strong>208.3 MB</strong>, descarga directa <code>HTTP 200</code>).</li>
+              <li><strong>100 % portable:</strong> descomprimir y ejecutar <code>KINECT STRIKE 2D.exe</code> (sin Unity ni Python).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>2. Landing Page en Vercel</h3>
+            <ul class="clean-list">
+              <li><strong>Identidad Dojo Suzaku:</strong> fondo del Castillo Suzaku, pétalos de sakura, HUD <code>1P vs CPU</code>, capturas optimizadas WebP con lightbox y pestañas Teclado/Kinect.</li>
+              <li><strong>Enlace en vivo:</strong><br /><a class="ext-link" href="https://kinect-strike-lp.vercel.app" target="_blank" rel="noopener">https://kinect-strike-lp.vercel.app</a></li>
+              <li><strong>Repositorio:</strong><br /><a class="ext-link" href="https://github.com/MarcoXMarquez/SF3-Kinect-Strike" target="_blank" rel="noopener">MarcoXMarquez/SF3-Kinect-Strike</a></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>3. Evaluación GUESS-18</h3>
+            <ul class="clean-list">
+              <li><strong>Escala científica:</strong> 18 ítems en Likert <code>1–7</code> evaluando las 9 dimensiones UX (Usabilidad, Narrativa, Inmersión, Disfrute, Libertad creativa, Audio, Gratificación, Social y Visual).</li>
+              <li><strong>Integración limpia:</strong> tarjeta compacta + ventana modal bajo demanda y enlace directo a Google Forms (público y anónimo, ~3 min).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top: 1.15rem; background: #1c1014; color: #fdf7ef; border-color: rgba(251, 191, 36, 0.45);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div>
+              <h3 style="color: var(--gold-bright); margin-bottom: 0.25rem;">Conclusión Final · KINECT STRIKE 2D</h3>
+              <p style="color: var(--dojo-muted); font-size: 0.9rem;">
+                Un único ejecutable portable que integra IA clásica (A*, Flocking), IA evolutiva (Algoritmo Genético),
+                Machine Learning somatosensorial (Azure Kinect 7 poses + 3D) y Realidad Aumentada nativa.
+              </p>
+            </div>
+            <div style="font-family: 'Oswald', sans-serif; font-size: 1.25rem; color: var(--gold-bright); text-transform: uppercase;">
+              ¡Gracias por su atención! · UNSA 2026-B
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Índice de Diapositivas (Tecla G) -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="max-width: 1200px; margin: 0 auto 1.2rem; display: flex; justify-content: space-between; align-items: center; color: #fdf7ef;">
+      <h2 style="text-transform: uppercase;">Índice de Diapositivas (12)</h2>
+      <button class="ctrl-btn" type="button" onclick="document.getElementById('overviewModal').classList.remove('is-open')">Cerrar (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="deck.js"></script>
+</body>
+</html>
